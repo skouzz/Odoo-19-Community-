@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_lot_form_certificate" model="ir.ui.view">
+        <field name="name">stock.lot.form.certificate</field>
+        <field name="model">stock.lot</field>
+        <field name="inherit_id" ref="stock.view_production_lot_form"/>
+        <field name="arch" type="xml">
+            <field name="ref" position="after">
+                <field name="certificate_filename" invisible="1"/>
+                <field name="certificate" filename="certificate_filename" options="{'accepted_file_extensions': '.pdf'}"/>
+            </field>
+        </field>
+    </record>
+</odoo>

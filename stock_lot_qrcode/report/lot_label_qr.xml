@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- PDF -->
+    <template id="report_lot_label_qr" inherit_id="stock.report_lot_label">
+        <!-- Réduire le texte pour laisser la place au QR code -->
+        <xpath expr="//div[@t-if='o.product_id.default_code']" position="attributes">
+            <attribute name="t-att-style">'width:22mm'</attribute>
+        </xpath>
+        <xpath expr="//div[@t-field='o.product_id.name']" position="replace">
+            <div style="width:27mm; font-size:6pt; line-height:1.1; max-height:7mm; overflow:hidden; padding-left:1mm">
+                <strong>Nom de Produit :</strong> <span t-field="o.product_id.name"/>
+            </div>
+        </xpath>
+        <xpath expr="//div[@name='lot_name']" position="replace">
+            <div name="lot_name" style="width:27mm; font-size:6pt; line-height:1.1; word-wrap:break-word; padding-left:1mm">
+                <strong>Lot/Numéro de Série :</strong><br/><span t-out="o.name"/>
+            </div>
+        </xpath>
+        <xpath expr="//span[@t-field='o.name']" position="replace">
+            <div style="position:absolute; right:.5px; bottom:.5px">
+                <span t-out="o._get_qr_value()" t-options="{'widget': 'barcode', 'symbology': 'QR', 'width': 300, 'height': 300, 'img_style': 'width:15mm; height:15mm'}"/>
+            </div>
+        </xpath>
+    </template>
+
+    <!-- ZPL -->
+    <template id="label_lot_template_qr" inherit_id="stock.label_lot_template_view">
+        <!-- mode="inner" conserve la commande ^XZ qui suit ce bloc -->
+        <xpath expr="//t[@name='code128_barcode']" position="replace" mode="inner">
+^FO100,150
+^BQN,2,5
+^FDQA,<t t-out="lot['lot_record']._get_qr_value()"/>^FS
+        </xpath>
+    </template>
+</odoo>
